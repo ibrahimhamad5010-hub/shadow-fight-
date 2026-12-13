@@ -1,8 +1,9 @@
+
 name = "shadow-fight-admin"
 pages_build_output_dir = "."
 compatibility_date = "2026-12-13"
 
 [[d1_databases]]
 binding = "DB"
-database_name = "shadow-fight-admin-db"
-database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+database_name = "shadow-fight-db"
+database_id = "75fadf75-6b0b-40f0-96f1-49c95bb4d823"
