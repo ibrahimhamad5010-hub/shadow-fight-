@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SHADOW FIGHT | اختبار الإدارة</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Orbitron:wght@500;600;700;800;900&display=swap');
+:root{--bg:#080910;--panel:#111522;--line:#30394d;--red:#f22f59;--blue:#56baff;--gold:#ffd36c;--white:#f4f6ff;--muted:#a5aec0}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;color:var(--white);font-family:Cairo,Arial,sans-serif;background:radial-gradient(ellipse at 12% 0%,#67152d66,transparent 34%),radial-gradient(ellipse at 90% 10%,#123d6a66,transparent 35%),#080910}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(#dcecff17 1px,transparent 1px);background-size:27px 27px}
+.wrap{width:min(1060px,calc(100% - 24px));margin:auto;padding:24px 0 55px;position:relative}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 18px;border:1px solid #493348;border-radius:15px;background:#0d1019e8;box-shadow:0 0 25px #e52d5622}
+.brand{font:900 12px Orbitron;letter-spacing:2px;direction:ltr}.brand b{color:#ff5474}.admin-open{border:1px solid #73506a;color:#f4d5e0;background:#1a111e;border-radius:9px;padding:9px 13px;font:700 11px Cairo;cursor:pointer}
+.hero{text-align:center;margin:20px 0 22px;padding:30px 18px 26px;border:1px solid #59334b;border-radius:22px;background:linear-gradient(120deg,#180d18,#111522 55%,#0d1b2b);box-shadow:0 0 35px #e42d5522;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;inset:-70%;background:conic-gradient(from 0deg,transparent 0 75%,#ff3c671b 80%,#56baff1d 86%,transparent 92%);animation:spin 18s linear infinite;pointer-events:none}@keyframes spin{to{transform:rotate(360deg)}}
+.logo{width:min(490px,90%);max-height:190px;object-fit:contain;position:relative;z-index:1;filter:drop-shadow(0 0 12px #55baff66) drop-shadow(0 0 18px #f22f5966);animation:glow 3s ease-in-out infinite alternate}@keyframes glow{to{filter:drop-shadow(0 0 20px #55baff99) drop-shadow(0 0 24px #f22f5999)}}
+.crown{font-size:38px;color:var(--gold);text-shadow:0 0 9px #ffc84f,0 0 24px #f22f59;animation:crown 2.5s ease-in-out infinite}@keyframes crown{50%{transform:translateY(-5px) scale(1.08)}}
+.kicker{font:800 10px Orbitron;letter-spacing:4px;color:#ff829a;margin-top:9px;direction:ltr}
+h1{font-size:clamp(27px,5vw,43px);margin:8px 0 4px;font-weight:900;text-shadow:0 0 22px #f22f5966}
+.manager{font:800 clamp(14px,2.8vw,19px) Orbitron;letter-spacing:1.2px;color:#9bd7ff;direction:ltr;text-shadow:0 0 15px #56baff77}
+.sub{color:#b8c2d3;font-size:13px;margin-top:10px}
+.panel{border:1px solid var(--line);border-radius:17px;background:linear-gradient(145deg,#121725,#0e121c);padding:22px;margin:15px 0;box-shadow:0 14px 35px #0006}
+h2{font-size:19px;margin:0 0 12px}.hint{font-size:12px;color:var(--muted);line-height:1.9}
+label{display:block;font-weight:800;font-size:12px;margin:12px 0 6px}
+input[type=text],input[type=email],input[type=password]{width:100%;padding:13px 14px;border:1px solid #39465c;border-radius:10px;background:#090e17;color:#fff;font:600 14px Cairo;outline:none}
+input:focus{border-color:var(--blue);box-shadow:0 0 0 3px #56baff1b}
+.qcard{border:1px solid #303c50;border-radius:13px;background:#0c121d;padding:16px;margin:13px 0}
+.qtitle{font-weight:800;font-size:14px;line-height:1.9;margin-bottom:10px}
+.opt{display:flex;align-items:flex-start;gap:9px;padding:9px 10px;border-radius:9px;margin:5px 0;background:#151d2b;color:#dbe3f0;font-size:12px;cursor:pointer;border:1px solid transparent}
+.opt:hover{border-color:#4d7599}.opt input{accent-color:#ef3c60;margin-top:5px}
+.btn{border:0;border-radius:10px;padding:12px 20px;background:linear-gradient(110deg,#f12d57,#a91d48);color:white;font:900 13px Cairo;cursor:pointer;box-shadow:0 0 18px #f12d5740}.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn.secondary{background:#18263a;border:1px solid #41617f;box-shadow:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.notice{padding:12px;border:1px solid #6b3348;border-radius:10px;background:#25101c;color:#ffbac9;font-size:12px;line-height:1.8}
+.hidden{display:none!important}.result{font-size:17px;font-weight:900;color:#9ed7ff}
+table{width:100%;border-collapse:collapse;font-size:12px}th,td{text-align:right;padding:10px;border-bottom:1px solid #2a3447}th{color:#8ecfff;background:#141d2b}
+.tablebox{overflow:auto;border:1px solid #2c3b50;border-radius:12px}
+.small{font-size:10px;color:#8593a8}.foot{text-align:center;color:#68788e;font:700 9px Orbitron;letter-spacing:2px;margin-top:25px;direction:ltr}
+@media(max-width:600px){.wrap{width:calc(100% - 16px);padding-top:10px}.panel{padding:15px}.hero{padding:22px 12px}}
+
+.navcards{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin:18px 0}
+.navcard{border:1px solid #594056;border-radius:15px;padding:20px 14px;background:linear-gradient(145deg,#171321,#101b2a);color:#fff;text-align:center;cursor:pointer;transition:.25s;box-shadow:0 8px 25px #0005}
+.navcard:hover{transform:translateY(-4px);border-color:#f34b70;box-shadow:0 0 25px #ef315533}
+.navcard strong{display:block;font-size:17px;margin:8px 0}.navcard span{font-size:11px;color:#aebbd0}
+.section-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+.backbtn{border:1px solid #43536d;border-radius:9px;background:#121c2c;color:#b9dfff;padding:8px 12px;cursor:pointer;font:700 11px Cairo}
+.admin-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.admin-tabs button{border:1px solid #3c506c;background:#101a29;color:#cfe8ff;border-radius:9px;padding:9px 13px;cursor:pointer;font:700 12px Cairo}
+.admin-tabs button.active{background:#6f1836;border-color:#ff5077;color:white}
+.entry{padding:13px;border:1px solid #2d3a50;border-radius:11px;margin:9px 0;background:#0b111b;font-size:12px;line-height:1.9}
+.entry b{color:#a9dcff}.entry p{margin:5px 0;color:#d6deeb;white-space:pre-wrap;overflow-wrap:anywhere}
+textarea{width:100%;min-height:130px;padding:13px;border:1px solid #39465c;border-radius:10px;background:#090e17;color:white;font:600 14px Cairo;resize:vertical}
+@media(max-width:700px){.navcards{grid-template-columns:1fr}.navcard{padding:15px}}
+</style>
+</head>
+<body><div class="wrap">
+<header><div class="brand">SHADOW <b>FIGHT</b> • MANAGEMENT EXAM</div><button class="admin-open" id="adminOpen">ADMIN ACCESS</button></header>
+<section class="hero">
+<img class="logo" src="data:image/webp;base64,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" alt="Shadow Fight Logo">
+<div class="crown">♛</div><div class="kicker">STAFF MANAGER • OFFICIAL EXAMINATION</div>
+<h1>اختبار الإدارة</h1><div class="manager">ＳＴＡＦＦ　ＭＡＮＡＧＥＲ　|　SF | Alenzi | 4</div>
+<div class="sub">اختبار إداري متقدم — FiveM Fight Server</div>
+</section>
+
+<section class="panel" id="landingPanel">
+ <h2>بوابة SHADOW FIGHT الإدارية</h2>
+ <p class="hint">اختر القسم المطلوب. التقديم والشكاوى متاحان للجميع، أما لوحة Staff Manager فمخصصة للمسؤولين.</p>
+ <div class="navcards">
+  <button class="navcard" id="goApply"><div class="crown">♛</div><strong>اختبار الإدارة</strong><span>ADMINISTRATION APPLICATION</span></button>
+  <button class="navcard" id="goManager"><div class="crown">♛</div><strong>STAFF MANAGER</strong><span>لوحة التقديمات والشكاوى — دخول محمي</span></button>
+  <button class="navcard" id="goComplaint"><div class="crown">✦</div><strong>شكاوى - استفسار</strong><span>COMPLAINTS & INQUIRIES</span></button>
+ </div>
+</section>
+<section class="panel hidden" id="candidatePanel"><div class="section-head"><h2>اختبار الإدارة</h2><button class="backbtn" data-back>العودة للأقسام</button></div>
+<h2>بيانات المتقدم</h2><div class="hint">أدخل بياناتك ثم أجب عن جميع الأسئلة. يتم إرسال نتيجتك للإدارة بعد التسليم.</div>
+<label for="candidate">اسمك داخل السيرفر / Discord</label><input id="candidate" type="text" maxlength="70" placeholder="اكتب اسمك داخل السيرفر">
+<label for="email">البريد الإلكتروني</label><input id="email" type="email" maxlength="120" placeholder="name@example.com">
+<div class="notice" style="margin-top:14px">تنبيه: الاختبار يتكون من 15 سؤالاً بمواقف إدارية صعبة. اختر الإجابة الأدق، ولا يمكن تعديل الإجابات بعد التسليم.</div>
+</section>
+<section class="panel hidden" id="examPanel"><div class="section-head"><h2>أسئلة الاختبار</h2><button class="backbtn" data-back>العودة للأقسام</button></div><div class="small">15 QUESTIONS • ADVANCED LEVEL</div><div id="questions"></div><button class="btn" id="submit">تسليم الاختبار</button><div id="submitMsg" class="hint"></div></section>
+<section class="panel hidden" id="donePanel"><div class="section-head"><h2>تم استلام الاختبار</h2><button class="backbtn" data-back>العودة للأقسام</button></div><p>وصلت إجاباتك للإدارة بنجاح. سيتم مراجعة نتيجتك من المسؤولين.</p><div class="result" id="doneText"></div></section>
+
+<section class="panel hidden" id="complaintPanel">
+ <div class="section-head"><h2>شكاوى - استفسار</h2><button class="backbtn" data-back>العودة للأقسام</button></div>
+ <p class="hint">اكتب مشكلتك أو استفسارك، وبيتم الرد عليك بأقرب وقت.</p>
+ <label for="complaintName">اسمك داخل السيرفر / Discord</label><input id="complaintName" type="text" maxlength="70" placeholder="اسمك">
+ <label for="complaintEmail">البريد الإلكتروني (اختياري)</label><input id="complaintEmail" type="email" maxlength="120" placeholder="name@example.com">
+ <label for="complaintText">الشكوى أو الاستفسار</label><textarea id="complaintText" maxlength="3000" placeholder="اكتب تفاصيل المشكلة أو الاستفسار..."></textarea>
+ <button class="btn" id="sendComplaint">إرسال</button><div id="complaintMsg" class="hint"></div>
+</section>
+<section class="panel hidden" id="adminPanel"><h2>لوحة الإدارة — النتائج</h2><div class="hint">هذه اللوحة محمية بكلمة مرور محفوظة على الخادم. لا تشارك كلمة المرور إلا مع المسؤولين المخولين.</div>
+<div id="loginBox"><label>البريد الإداري المعتمد</label><input id="adminEmail" type="email" placeholder="البريد المعتمد"><label>كلمة مرور الإدارة</label><input id="adminPass" type="password" placeholder="ADMIN PASSWORD"><button class="btn" id="loginBtn" style="margin-top:12px">دخول</button><div id="loginMsg" class="hint"></div></div>
+<div id="resultsBox" class="hidden"><div class="admin-tabs"><button class="active" id="tabExams">التقديمات والاختبارات</button><button id="tabComplaints">الشكاوى والاستفسارات</button></div><div id="examResultsView"><div class="row" style="justify-content:space-between;margin:12px 0"><b id="resultCount">0 submissions</b><button class="btn secondary" id="refresh">تحديث النتائج</button></div><div class="tablebox"><table><thead><tr><th>المتقدم</th><th>البريد</th><th>الدرجة</th><th>الإجابات</th><th>التاريخ</th></tr></thead><tbody id="results"></tbody></table></div></div><div id="complaintsView" class="hidden"></div></div>
+</section>
+<div class="foot">SHADOW FIGHT • STAFF SELECTION SYSTEM</div>
+</div>
+<script>
+const QUESTIONS=[{"q": "دخل لاعب بلاغ موثق بفيديو يوضح استخدامه ملف يعطي أفضلية تصويب. شنو الإجراء الإداري الصحيح؟", "a": ["تبنيده فوراً بدون مراجعة", "حفظ الدليل والتحقق من سياقه ومطابقته للقانون ثم تطبيق العقوبة المعتمدة", "تجاهل البلاغ إذا اللاعب معروف", "سحب رتبته داخل الديسكورد فقط"], "correct": 1}, {"q": "أثناء فايت رسمي، عضو من فريقك تدخل لمساعدة صديقه خارج نطاق الفايت. شنو تتصرف؟", "a": ["تتجاهل لأنه من فريقك", "تطلب منه يكمل الفايت", "توثق الواقعة وتطبق نفس القانون على الجميع دون محاباة", "تعاقب الفريق المنافس"], "correct": 2}, {"q": "لاعب قدم تسجيل مدته 20 دقيقة لكن الجزء المهم مقصوص. شنو القرار الأدق؟", "a": ["اعتبار المقطع دليلاً كاملاً", "طلب التسجيل الكامل أو أدلة مكملة قبل إصدار قرار نهائي", "رفض البلاغ نهائياً", "معاقبة المشتكي"], "correct": 1}, {"q": "اكتشفت أن البلاغ ضد لاعب تربطك فيه صداقة قوية. شنو الإجراء المهني؟", "a": ["تستلم البلاغ وتقرر بنفسك", "تطلب من صديقك حذف البلاغ", "تفصح عن تعارض المصالح وتحيل الحالة لمسؤول محايد", "تغلق التذكرة"], "correct": 2}, {"q": "لاعب اتهمته بالغش ثم ظهر أن الملف المرفق قديم ولا يثبت المخالفة الحالية. ماذا تفعل؟", "a": ["تتمسك بالاتهام", "توضح قصور الدليل وتوقف الإجراء لحين التحقق", "تحذف الملف دون توضيح", "تعاقبه احتياطياً"], "correct": 1}, {"q": "خلال مراجعة بلاغ، الطرفان يرسلان روايات متناقضة ولا يوجد دليل حاسم. ما التصرف الصحيح؟", "a": ["اختيار رواية الشخص الأعلى رتبة", "إصدار باند لإرضاء الطرفين", "تسجيل النقص بالأدلة وطلب ما يلزم وعدم اختلاق نتيجة", "إغلاق البلاغ على المشتكي"], "correct": 2}, {"q": "مسؤول أعلى منك طلب منك تغيير نتيجة مخالفة لصالح صديقه دون دليل جديد. ماذا تفعل؟", "a": ["تنفذ الأمر مباشرة", "ترفض التلاعب وتوثق الطلب وترفعه عبر التسلسل الإداري", "تغير النتيجة ثم تحذف السجل", "تعلن الخلاف في العام"], "correct": 1}, {"q": "أثناء الفايت لاحظت خطأ تقنياً أثر على الطرفين. ما الأولوية؟", "a": ["استغلال الخطأ لصالح فريقك", "إيقاف التصعيد، توثيق الأثر، واتباع إجراء إعادة/استكمال الفايت المعتمد", "معاقبة الطرفين فوراً", "تجاهل الخطأ"], "correct": 1}, {"q": "لاعب أرسل لك بيانات شخصية لطرف آخر لإثبات خلاف. شنو تسوي؟", "a": ["تنشرها للإدارة كاملة", "تطلب نشرها في العام", "تتعامل مع الحد الأدنى الضروري وتحافظ على الخصوصية وتحذف ما لا يلزم وفق السياسة", "ترسلها لأصدقائك"], "correct": 2}, {"q": "ما الفرق بين الاشتباه والإثبات في قرار الباند؟", "a": ["ما في فرق", "الاشتباه يبرر التحقيق، أما العقوبة فتحتاج دليلاً كافياً وفق القانون", "الاشتباه وحده يكفي دائماً", "قرار الباند يعتمد على شهرة اللاعب"], "correct": 1}, {"q": "اكتشفت أن أحد أفراد الطاقم حذف رسالة مهمة من سجل البلاغ. ما الإجراء؟", "a": ["تتجاهل الموضوع", "تستعيد السجل إن أمكن، تحفظ ما تبقى، وتبلغ المسؤول المختص دون اتهام بلا دليل", "تتهمه علناً فوراً", "تحذف بقية السجل"], "correct": 1}, {"q": "لاعب يهدد بنشر محادثة خاصة إذا لم تلغِ عقوبته. كيف تتعامل؟", "a": ["تلغي العقوبة", "ترد عليه بتهديد", "تفصل التهديد عن مراجعة العقوبة، تحفظ الدليل، وتراجع القرار وفق الإجراءات", "تحظره من كل المنصات دون مراجعة"], "correct": 2}, {"q": "ما التصرف الصحيح عند اكتشاف أن قانوناً مكتوباً يحتمل تفسيرين؟", "a": ["تختار التفسير الأشد حسب مزاجك", "توضح الالتباس للمسؤولين وتطلب توحيد التفسير قبل تطبيقه بأثر رجعي", "تطبق تفسيراً سرياً", "تترك كل إداري يقرر بطريقته"], "correct": 1}, {"q": "بعد إصدار عقوبة، ظهر دليل أصلي جديد يغير فهم الواقعة. ماذا تفعل؟", "a": ["ترفض النظر فيه لأن القرار صدر", "تراجع القرار عبر آلية الاستئناف/المراجعة وتوثق سبب التعديل إن حصل", "تحذف العقوبة دون سجل", "تمنع اللاعب من الاعتراض"], "correct": 1}, {"q": "ما الذي يجعل قرار الإدارة قابلاً للمراجعة والمحاسبة؟", "a": ["أن يكون شفهياً", "أن يعتمد على الرتبة فقط", "توثيق الوقائع والأدلة والقانون المطبق وسبب القرار واسم متخذه", "أن يتفق عليه الأصدقاء"], "correct": 2}];
+const qRoot=document.getElementById('questions');
+qRoot.innerHTML=QUESTIONS.map((q,i)=>`<div class="qcard"><div class="qtitle">${i+1}. ${q.q}</div>${q.a.map((a,j)=>`<label class="opt"><input type="radio" name="q${i}" value="${j}"><span>${a}</span></label>`).join('')}</div>`).join('');
+let adminToken='';
+document.getElementById('submit').onclick=async()=>{
+ const candidate=document.getElementById('candidate').value.trim(),email=document.getElementById('email').value.trim();
+ const msg=document.getElementById('submitMsg');
+ if(candidate.length<2||!email||!document.getElementById('email').checkValidity()){msg.textContent='تأكد من الاسم والبريد الإلكتروني الصحيح.';return;}
+ const answers=QUESTIONS.map((q,i)=>{const a=document.querySelector(`input[name="q${i}"]:checked`);return a?Number(a.value):-1;});
+ if(answers.some(a=>a<0)){msg.textContent='جاوب عن جميع الأسئلة قبل التسليم.';return;}
+ if(!confirm('هل أنت متأكد من تسليم الاختبار؟ لا يمكن تعديل الإجابات بعد الإرسال.'))return;
+ const btn=document.getElementById('submit');btn.disabled=true;msg.textContent='جاري إرسال الاختبار...';
+ try{
+  const r=await fetch('/api/submit-exam',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({candidate,email,answers})});
+  const data=await r.json();if(!r.ok)throw new Error(data.error||'تعذر الإرسال');
+  document.getElementById('candidatePanel').classList.add('hidden');document.getElementById('examPanel').classList.add('hidden');document.getElementById('donePanel').classList.remove('hidden');document.getElementById('doneText').textContent='تم حفظ إجابتك — رقم الطلب: '+data.id;
+ }catch(e){msg.textContent='تعذر الإرسال: '+e.message;btn.disabled=false;}
+};
+document.getElementById('adminOpen').onclick=()=>document.getElementById('adminPanel').classList.toggle('hidden');
+document.getElementById('loginBtn').onclick=async()=>{
+ const pass=document.getElementById('adminPass').value, email=document.getElementById('adminEmail').value.trim(), m=document.getElementById('loginMsg');m.textContent='جاري التحقق...';
+ try{const r=await fetch('/api/admin-results',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email,password:pass})});const d=await r.json();if(!r.ok)throw new Error(d.error||'كلمة المرور غير صحيحة');adminToken=d.token;document.getElementById('loginBox').classList.add('hidden');document.getElementById('resultsBox').classList.remove('hidden');showResults(d.exams,d.complaints);}
+ catch(e){m.textContent=e.message;}
+};
+function showResults(exams,complaints){
+ document.getElementById('resultCount').textContent=exams.length+' submissions';
+ document.getElementById('results').innerHTML=exams.map((x,i)=>`<tr><td>${esc(x.candidate)}</td><td>${esc(x.email)}</td><td><b>${x.score}/${x.total}</b></td><td><button class="backbtn" type="button" onclick="toggleAnswers('${esc(x.id)}')">عرض الإجابات</button></td><td>${new Date(x.createdAt).toLocaleString('ar')}</td></tr><tr id="answers-${esc(x.id)}" class="hidden"><td colspan="5"><div class="entry"><b>إجابات ${esc(x.candidate)}</b>${(x.answers||[]).map((a,n)=>`<p>${n+1}. ${esc(QUESTIONS[n]?.q||'السؤال')}<br><span class="small">الإجابة المختارة: ${esc(QUESTIONS[n]?.a?.[a] ?? 'غير متاح')}</span> — <span class="small">${a===QUESTIONS[n]?.correct?'صحيحة':'غير صحيحة'}</span></p>`).join('')}</div></td></tr>`).join('');
+ document.getElementById('complaintsView').innerHTML='<h3>الشكاوى والاستفسارات ('+complaints.length+')</h3>'+complaints.map(x=>`<div class="entry"><b>${esc(x.name)}</b> — ${esc(x.email||'بدون بريد')}<div class="small">${new Date(x.createdAt).toLocaleString('ar')}</div><p>${esc(x.message)}</p></div>`).join('') || '<p class="hint">لا توجد شكاوى أو استفسارات حالياً.</p>';
+}
+function toggleAnswers(id){const row=document.getElementById('answers-'+id);if(row)row.classList.toggle('hidden');}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+document.getElementById('refresh').onclick=async()=>{try{const r=await fetch('/api/admin-results',{method:'GET',headers:{'Authorization':'Bearer '+adminToken}});const d=await r.json();if(!r.ok)throw new Error(d.error||'تعذر التحديث');showResults(d.exams,d.complaints);}catch(e){alert(e.message);}};
+
+function speakArabic(text){
+ try{
+  if(!('speechSynthesis' in window)) return;
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(text);u.lang='ar-SA';u.rate=.88;u.pitch=1;
+  const voices=speechSynthesis.getVoices();const ar=voices.find(v=>v.lang&&v.lang.toLowerCase().startsWith('ar'));
+  if(ar)u.voice=ar;speechSynthesis.speak(u);
+ }catch(e){console.warn(e);}
+}
+function showSection(id){
+ ['landingPanel','candidatePanel','examPanel','donePanel','complaintPanel','adminPanel'].forEach(x=>document.getElementById(x)?.classList.add('hidden'));
+ document.getElementById(id)?.classList.remove('hidden');
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+document.getElementById('goApply').onclick=()=>{showSection('candidatePanel');speakArabic('مرحباً بك، اقرأ الأسئلة ثم أجب عنها. بالتوفيق.');document.getElementById('examPanel').classList.remove('hidden');};
+document.getElementById('goComplaint').onclick=()=>{showSection('complaintPanel');speakArabic('مرحباً بك، اكتب مشكلتك أو استفسارك، وبيتم الرد عليك بأقرب وقت.');};
+document.getElementById('goManager').onclick=()=>{showSection('adminPanel');};
+document.querySelectorAll('[data-back]').forEach(b=>b.onclick=()=>showSection('landingPanel'));
+document.getElementById('tabExams').onclick=()=>{document.getElementById('examResultsView').classList.remove('hidden');document.getElementById('complaintsView').classList.add('hidden');document.getElementById('tabExams').classList.add('active');document.getElementById('tabComplaints').classList.remove('active');};
+document.getElementById('tabComplaints').onclick=()=>{document.getElementById('examResultsView').classList.add('hidden');document.getElementById('complaintsView').classList.remove('hidden');document.getElementById('tabComplaints').classList.add('active');document.getElementById('tabExams').classList.remove('active');};
+document.getElementById('sendComplaint').onclick=async()=>{
+ const name=document.getElementById('complaintName').value.trim(),email=document.getElementById('complaintEmail').value.trim(),message=document.getElementById('complaintText').value.trim(),msg=document.getElementById('complaintMsg'),btn=document.getElementById('sendComplaint');
+ if(name.length<2||message.length<5){msg.textContent='اكتب اسمك وتفاصيل الشكوى أو الاستفسار.';return;}
+ if(email&&!document.getElementById('complaintEmail').checkValidity()){msg.textContent='تأكد من صحة البريد الإلكتروني.';return;}
+ btn.disabled=true;msg.textContent='جاري الإرسال...';
+ try{const r=await fetch('/api/submit-complaint',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name,email,message})});const d=await r.json();if(!r.ok)throw new Error(d.error||'تعذر الإرسال');msg.textContent='تم استلام رسالتك بنجاح. سيتم الرد عليك بأقرب وقت.';document.getElementById('complaintText').value='';}
+ catch(e){msg.textContent='تعذر الإرسال: '+e.message;}finally{btn.disabled=false;}
+};
+</script></body></html>
